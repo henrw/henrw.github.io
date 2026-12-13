@@ -1142,27 +1142,6 @@ html.theme-ready .pixel-portrait canvas {
     font-size: 14px;
     line-height: 1.65;
 }
-.publications-toggle {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    width: 100%;
-    min-height: 32px;
-    padding: .35rem 0;
-    border: 0;
-    background: transparent;
-    color: var(--pixel-muted);
-    font: inherit;
-    cursor: pointer;
-}
-.publications-toggle-label { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; font-size: 13px; font-weight: 500; }
-.publications-toggle:hover { color: var(--pixel-ink); }
-.publications-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.publications-triangle { display: inline-block; flex: 0 0 auto; font-size: 11px; line-height: 1; }
-.publications-rule { flex: 1; height: 1px; background: currentColor; opacity: .35; }
-.publications-toggle:hover .publications-rule { opacity: .65; }
-.publications-toggle[aria-expanded="true"] .publications-triangle { transform: rotate(180deg); }
-
 .publications-list { margin-top: 0; }
 .publications-list .pub-item {
     padding-top: 1.25rem !important;
@@ -1380,52 +1359,7 @@ html[data-theme="dark"] .interest-futures { text-decoration-color: #aaa; }
     .home-intro .publications-header { order: 5; }
 }
 
-/* Center short desktop content; expanded publications grow into normal scrolling. */
+/* Keep desktop content centered within stable scrollbar gutters. */
 @media (min-width: 768px) {
-    body:has(.home-intro) {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 100svh;
-        padding-block: 2.5rem;
-    }
-    body:has(.home-intro) > .main-content {
-        flex: 0 0 auto;
-        width: 100%;
-    }
-    body:has(.home-intro) .main-content > .container > .home-intro {
-        padding-top: 0;
-    }
-    body:has(.home-intro) > .footer-info {
-        flex: 0 0 auto;
-        width: 100%;
-        padding-bottom: 0;
-    }
-}
-
-/* Animate the list in document flow so the intro and footer move with it. */
-.publications-list#research {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    transition: grid-template-rows 420ms cubic-bezier(.4, 0, .2, 1),
-                opacity 260ms ease, visibility 0s 420ms;
-}
-.publications-list#research[aria-hidden="false"] {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0s;
-}
-.publications-content {
-    min-height: 0;
-    overflow: hidden;
-    margin-inline: -.75rem;
-    padding-inline: .75rem;
-}
-.publications-list#research.publications-instant { transition: none; }
-.publications-triangle { transition: transform 300ms ease; }
-@media (prefers-reduced-motion: reduce) {
-    .publications-list#research, .publications-triangle { transition: none; }
+    html:has(.home-intro) { scrollbar-gutter: stable both-edges; }
 }

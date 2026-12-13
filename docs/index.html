@@ -38,7 +38,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <link rel="stylesheet" href="/css/style.css?v=a9ba291b0f524cf9692612ffa81b5d2a">
+    <link rel="stylesheet" href="/css/style.css?v=df3fb30b4ba0baba3d9505a0dd3a67dd">
     
 </head>
 <body class="bg-body">
@@ -102,7 +102,6 @@
                     link.addEventListener('click', function (event) {
                         const target = document.querySelector(link.getAttribute('href'));
                         if (!target) return;
-                        if (target.closest('#research')) setPublicationsExpanded(true, true);
                         event.preventDefault();
                         event.stopPropagation();
                         history.pushState(null, '', link.getAttribute('href'));
@@ -154,11 +153,11 @@
             </div>
             <div class="bio">
                 <p class="bio-intro">
-                    I am a second-year PhD student at the
+                    I am currently a second-year PhD student at the
                     <a href="https://umich.edu/" class="bio-affiliation"><img src="/images/umich-logo.png" alt="" class="bio-university-logo"> University of Michigan (CSE)</a>.
                 </p>
                 <p class="bio-intro">
-                    In a world of increasingly centralized information spaces, I aim to empower people to <span class="interest-futures">freely discover, update (their own), and express perspectives while building collective knowledge and relationships towards <strong>prosocial outcomes</strong>.</span>
+                    In a world where information environments are becoming increasingly messy and centralized, I aim to empower people to <span class="interest-futures">freely discover, validate, update (their own), and express different perspectives while building collective knowledge and relationships towards <strong>prosocial outcomes</strong>.</span>
                 </p>
                 <p class="bio-intro">
                     I earned dual bachelor's degrees from the University of Michigan and Shanghai Jiao Tong University and a master's degree from Carnegie Mellon University (HCII).
@@ -174,14 +173,12 @@
                 <h4 id="publications-heading" class="mb-0">Publications</h4>
             </div>
             <p id="publications-note" class="text-muted" style="font-size: 12px;">* equal contribution</p>
-            <button type="button" id="publications-toggle" class="publications-toggle" aria-label="Show past work" aria-expanded="false" aria-controls="research" aria-describedby="publications-summary"><span class="publications-rule" aria-hidden="true"></span><span class="publications-toggle-label"><span class="publications-triangle" aria-hidden="true">▼</span> Past work</span><span class="publications-rule" aria-hidden="true"></span></button>
-            <p id="publications-summary" class="publications-summary">My past work focuses on building interaction techniques and HCI systems for physical task learning and guidance, responsible AI collaboration, and so on.</p>
+            <p id="publications-summary" class="publications-summary">My past work primarily focused on building interaction techniques and HCI systems to support personalized learning and task guidance in the physical world.</p>
         </div>
         </div>
     </div>
 
-    <section id="research" class="publications-list" aria-labelledby="publications-heading" aria-hidden="true" inert>
-        <div class="publications-content">
+    <section id="research" class="publications-list" aria-labelledby="publications-heading">
 
             
             
@@ -527,7 +524,7 @@
                 </div>
             
                 <div class="col-8" style="font-size: 14px;">
-                    <div class="styled-link mb-1"><span class="status"><a href="https://ieeeismar.org/">IEEE ISMAR 2024</a></span></div>
+                    <div class="styled-link mb-1"><span class="status"><a href="https://ieeeismar.org/">ISMAR 2024</a></span></div>
                     <h5 style="font-weight: 600;">
                         New Ears: An Exploratory Study of Audio Interaction Techniques for Performing Search in a Virtual Reality Environment
                     </h5>
@@ -737,7 +734,6 @@
             
             
             
-        </div>
     </section>
 
     
@@ -745,33 +741,6 @@
 </div>
 <script src="/js/portrait-mosaic.js?v=ef7b413e97130e42143aba293139bcc9"></script>
 <script>
-    const publicationsToggle = document.getElementById('publications-toggle');
-    const publications = document.getElementById('research');
-    function setPublicationsExpanded(expanded, immediate = false) {
-        if (immediate) publications.classList.add('publications-instant');
-        publicationsToggle.setAttribute('aria-expanded', String(expanded));
-        publicationsToggle.setAttribute('aria-label', expanded ? 'Hide past work' : 'Show past work');
-        publications.setAttribute('aria-hidden', String(!expanded));
-        publications.inert = !expanded;
-        if (immediate) {
-            
-            void publications.offsetHeight;
-            publications.classList.remove('publications-instant');
-        }
-    }
-    publicationsToggle.addEventListener('click', function () {
-        setPublicationsExpanded(publicationsToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    function revealLinkedPublication() {
-        const target = document.getElementById(location.hash.slice(1));
-        if (target && (target === publications || publications.contains(target))) {
-            setPublicationsExpanded(true, true);
-            target.scrollIntoView({ block: 'start' });
-        }
-    }
-    window.addEventListener('hashchange', revealLinkedPublication);
-    revealLinkedPublication();
-
     document.querySelectorAll('.abstract-toggle').forEach(function (button) {
         const text = document.getElementById(button.getAttribute('aria-controls'));
         const paragraph = button.parentElement;
