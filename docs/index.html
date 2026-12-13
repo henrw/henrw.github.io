@@ -38,7 +38,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <link rel="stylesheet" href="/css/style.css?v=11dbfd42ecd7b53df631a507dc96500f">
+    <link rel="stylesheet" href="/css/style.css?v=a9ba291b0f524cf9692612ffa81b5d2a">
     
 </head>
 <body class="bg-body">
@@ -76,11 +76,7 @@
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Sep 2026</span>
-                    <span class="sidebar-news-body">Submitted <a href="#generativetutorial">Generative Tutorial</a>🤞; got cooked in my first prelim..</span>
-                </div>
-                <div class="sidebar-news-item">
-                    <span class="sidebar-news-date">Aug 2026</span>
-                    <span class="sidebar-news-body">Rethought and decided to pivot my research; thanks to my former advisors.</span>
+                    <span class="sidebar-news-body">Submitted <a href="#generativetutorial">Generative Tutorial</a>🤞</span>
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Aug 2025</span>
@@ -106,6 +102,7 @@
                     link.addEventListener('click', function (event) {
                         const target = document.querySelector(link.getAttribute('href'));
                         if (!target) return;
+                        if (target.closest('#research')) setPublicationsExpanded(true, true);
                         event.preventDefault();
                         event.stopPropagation();
                         history.pushState(null, '', link.getAttribute('href'));
@@ -161,9 +158,7 @@
                     <a href="https://umich.edu/" class="bio-affiliation"><img src="/images/umich-logo.png" alt="" class="bio-university-logo"> University of Michigan (CSE)</a>.
                 </p>
                 <p class="bio-intro">
-                    I study the relations between AI systems and people both individually and collectively, and design <span class="interest-futures">representations</span> and <span class="interest-futures">interactions</span> towards more desirable futures.
-                    My past research has focused on augmenting human capabilities in the physical world.
-                    <span class="interest-highlight">These days, I am more interested in understanding and accounting for human ambiguity and subjectivity.</span>
+                    In a world of increasingly centralized information spaces, I aim to empower people to <span class="interest-futures">freely discover, update (their own), and express perspectives while building collective knowledge and relationships towards <strong>prosocial outcomes</strong>.</span>
                 </p>
                 <p class="bio-intro">
                     I earned dual bachelor's degrees from the University of Michigan and Shanghai Jiao Tong University and a master's degree from Carnegie Mellon University (HCII).
@@ -178,12 +173,15 @@
             <div class="d-flex align-items-baseline gap-3 mb-1">
                 <h4 id="publications-heading" class="mb-0">Publications</h4>
             </div>
-            <p class="text-muted" style="font-size: 12px;">* equal contribution</p>
+            <p id="publications-note" class="text-muted" style="font-size: 12px;">* equal contribution</p>
+            <button type="button" id="publications-toggle" class="publications-toggle" aria-label="Show past work" aria-expanded="false" aria-controls="research" aria-describedby="publications-summary"><span class="publications-rule" aria-hidden="true"></span><span class="publications-toggle-label"><span class="publications-triangle" aria-hidden="true">▼</span> Past work</span><span class="publications-rule" aria-hidden="true"></span></button>
+            <p id="publications-summary" class="publications-summary">My past work focuses on building interaction techniques and HCI systems for physical task learning and guidance, responsible AI collaboration, and so on.</p>
         </div>
         </div>
     </div>
 
-    <section id="research" class="publications-list" aria-labelledby="publications-heading">
+    <section id="research" class="publications-list" aria-labelledby="publications-heading" aria-hidden="true" inert>
+        <div class="publications-content">
 
             
             
@@ -739,6 +737,7 @@
             
             
             
+        </div>
     </section>
 
     
@@ -746,6 +745,33 @@
 </div>
 <script src="/js/portrait-mosaic.js?v=ef7b413e97130e42143aba293139bcc9"></script>
 <script>
+    const publicationsToggle = document.getElementById('publications-toggle');
+    const publications = document.getElementById('research');
+    function setPublicationsExpanded(expanded, immediate = false) {
+        if (immediate) publications.classList.add('publications-instant');
+        publicationsToggle.setAttribute('aria-expanded', String(expanded));
+        publicationsToggle.setAttribute('aria-label', expanded ? 'Hide past work' : 'Show past work');
+        publications.setAttribute('aria-hidden', String(!expanded));
+        publications.inert = !expanded;
+        if (immediate) {
+            
+            void publications.offsetHeight;
+            publications.classList.remove('publications-instant');
+        }
+    }
+    publicationsToggle.addEventListener('click', function () {
+        setPublicationsExpanded(publicationsToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    function revealLinkedPublication() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && (target === publications || publications.contains(target))) {
+            setPublicationsExpanded(true, true);
+            target.scrollIntoView({ block: 'start' });
+        }
+    }
+    window.addEventListener('hashchange', revealLinkedPublication);
+    revealLinkedPublication();
+
     document.querySelectorAll('.abstract-toggle').forEach(function (button) {
         const text = document.getElementById(button.getAttribute('aria-controls'));
         const paragraph = button.parentElement;
