@@ -38,7 +38,7 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-    <link rel="stylesheet" href="/css/style.css?v=df3fb30b4ba0baba3d9505a0dd3a67dd">
+    <link rel="stylesheet" href="/css/style.css?v=dcebb29282ec4fea01b5d82458353a39">
     
 </head>
 <body class="bg-body">
@@ -71,12 +71,12 @@
                 <div class="sidebar-news">
                 <div class="sidebar-news-scroll">
                 <div class="sidebar-news-item">
-                    <span class="sidebar-news-date">Oct 2026</span>
-                    <span class="sidebar-news-body">Attended CSCW in Salt Lake City and presented <a href="#ailego">AI LEGO</a>.</span>
+                    <span class="sidebar-news-date">Dec 2026</span>
+                    <span class="sidebar-news-body"><a href="#generativetutorial">Generative Tutorial</a> accepted to CHI 2027. See you in Pittsburgh!</span>
                 </div>
                 <div class="sidebar-news-item">
-                    <span class="sidebar-news-date">Sep 2026</span>
-                    <span class="sidebar-news-body">Submitted <a href="#generativetutorial">Generative Tutorial</a>🤞</span>
+                    <span class="sidebar-news-date">Oct 2026</span>
+                    <span class="sidebar-news-body">Attended CSCW 2026 in Salt Lake City and presented <a href="#ailego">AI LEGO</a>.</span>
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Aug 2025</span>
@@ -84,11 +84,11 @@
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Jul 2025</span>
-                    <span class="sidebar-news-body">Attended DIS in Madeira, Portugal and presented <a href="#rubikon">Rubikon</a>.</span>
+                    <span class="sidebar-news-body">Attended DIS 2025 in Madeira, Portugal and presented <a href="#rubikon">Rubikon</a>.</span>
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Oct 2024</span>
-                    <span class="sidebar-news-body">Attended ISMAR in Seattle and presented <a href="#newears">New Ears</a>.</span>
+                    <span class="sidebar-news-body">Attended ISMAR 2024 in Seattle and presented <a href="#newears">New Ears</a>.</span>
                 </div>
                 <div class="sidebar-news-item">
                     <span class="sidebar-news-date">Sep 2024</span>
@@ -98,15 +98,24 @@
                 </div>
             </section>
             <script>
-                document.querySelectorAll('.sidebar-news-body a').forEach(function (link) {
+                const newsScroll = document.querySelector('.sidebar-news-scroll');
+                let newsIdleTimer;
+                newsScroll.addEventListener('scroll', function () {
+                    newsScroll.classList.add('is-scrolling');
+                    clearTimeout(newsIdleTimer);
+                    newsIdleTimer = setTimeout(() => newsScroll.classList.remove('is-scrolling'), 700);
+                }, { passive: true });
+
+                document.querySelectorAll('.sidebar-news-body a[href^="#"]').forEach(function (link) {
                     link.addEventListener('click', function (event) {
                         const target = document.querySelector(link.getAttribute('href'));
                         if (!target) return;
+                        if (target.closest('#research')) setPublicationsExpanded(true, true);
                         event.preventDefault();
                         event.stopPropagation();
                         history.pushState(null, '', link.getAttribute('href'));
                         target.scrollIntoView({
-                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
                             block: 'start'
                         });
                     });
@@ -154,10 +163,10 @@
             <div class="bio">
                 <p class="bio-intro">
                     I am currently a second-year PhD student at the
-                    <a href="https://umich.edu/" class="bio-affiliation"><img src="/images/umich-logo.png" alt="" class="bio-university-logo"> University of Michigan (CSE)</a>.
+                    <a href="https://umich.edu/" class="bio-affiliation"><img src="/images/umich-logo.png" alt="" class="bio-university-logo"> University of Michigan (CSE)</a>, advised by <a href="https://web.eecs.umich.edu/~farnaz/" target="_blank">Farnaz Jahanbakhsh</a>.
                 </p>
                 <p class="bio-intro">
-                    In a world where information environments are becoming increasingly messy and centralized, I aim to empower people to <span class="interest-futures">freely discover, validate, update (their own), and express different perspectives while building collective knowledge and relationships towards <strong>prosocial outcomes</strong>.</span>
+                    In a world where information environments are becoming increasingly messy and centralized, I aim to empower people to <span class="interest-futures">freely discover, validate, update (their own), and express perspectives while building collective knowledge and relationships towards <strong>prosocial outcomes</strong>.</span>
                 </p>
                 <p class="bio-intro">
                     I earned dual bachelor's degrees from the University of Michigan and Shanghai Jiao Tong University and a master's degree from Carnegie Mellon University (HCII).
@@ -168,22 +177,26 @@
                     <a href="https://www.andrew.cmu.edu/user/hongs/" target="_blank">Hong Shen</a>.
                 </p>
             </div>
-        <div class="publications-header">
-            <div class="d-flex align-items-baseline gap-3 mb-1">
-                <h4 id="publications-heading" class="mb-0">Publications</h4>
+            <div class="publications-header">
+                <div class="d-flex align-items-baseline gap-3 mb-1">
+                    <h4 id="publications-heading" class="mb-0">Publications</h4>
+                </div>
+                <p id="publications-note" aria-hidden="true" class="text-muted" style="font-size: 12px;">* equal contribution</p>
+                <button type="button" id="publications-toggle" class="publications-toggle" hidden
+                        aria-expanded="false" aria-controls="research" aria-describedby="publications-summary">
+                    <span class="publications-triangle" aria-hidden="true">▼</span> Past work
+                </button>
+                <p id="publications-summary" class="publications-summary">My past work focused on developing interaction techniques and HCI systems for personalized learning, task guidance, and collaboration, primarily in the physical world.</p>
             </div>
-            <p id="publications-note" class="text-muted" style="font-size: 12px;">* equal contribution</p>
-            <p id="publications-summary" class="publications-summary">My past work primarily focused on building interaction techniques and HCI systems to support personalized learning and task guidance in the physical world.</p>
-        </div>
         </div>
     </div>
 
     <section id="research" class="publications-list" aria-labelledby="publications-heading">
-
+        <div class="publications-content">
             
             
             
-            <div id="generativetutorial" class="row py-3 pub-item"
+            <div id="generativetutorial" class="row py-3 pub-item" data-equal-contribution
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
@@ -202,7 +215,7 @@
                 </div>
             
                 <div class="col-8" style="font-size: 14px;">
-                    <div class="styled-link mb-1"><span class="status">Preprint 2026</span></div>
+                    <div class="styled-link mb-1"><span class="status">Accepted to CHI 2027</span></div>
                     <h5 style="font-weight: 600;">
                         Generative Tutorial: Towards Live Contextualized Visual Instructions for Physical Tasks
                     </h5>
@@ -283,7 +296,7 @@
             
             
             
-            <div id="ailego" class="row py-3 pub-item"
+            <div id="ailego" class="row py-3 pub-item" data-equal-contribution
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
@@ -396,7 +409,7 @@
             
             
             
-            <div id="rubikon" class="row py-3 pub-item"
+            <div id="rubikon" class="row py-3 pub-item" data-equal-contribution
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
@@ -505,7 +518,7 @@
             
             
             
-            <div id="newears" class="row py-3 pub-item"
+            <div id="newears" class="row py-3 pub-item" data-equal-contribution
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
@@ -734,6 +747,7 @@
             
             
             
+        </div>
     </section>
 
     
@@ -741,6 +755,46 @@
 </div>
 <script src="/js/portrait-mosaic.js?v=ef7b413e97130e42143aba293139bcc9"></script>
 <script>
+    const publicationsToggle = document.getElementById('publications-toggle');
+    const publications = document.getElementById('research');
+    const publicationsNote = document.getElementById('publications-note');
+    const visibleEqualPapers = new Set();
+    function updatePublicationsNote() {
+        publicationsNote.setAttribute('aria-hidden', String(publications.inert || visibleEqualPapers.size === 0));
+    }
+    const paperObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (entry.intersectionRatio >= 0.001) visibleEqualPapers.add(entry.target);
+            else visibleEqualPapers.delete(entry.target);
+        }
+        updatePublicationsNote();
+    }, { threshold: 0.001 });
+    publications.querySelectorAll('[data-equal-contribution]').forEach(paper => paperObserver.observe(paper));
+
+    function setPublicationsExpanded(expanded, immediate = false) {
+        if (immediate) publications.classList.add('publications-instant');
+        publicationsToggle.setAttribute('aria-expanded', String(expanded));
+        publications.inert = !expanded;
+        updatePublicationsNote();
+        if (immediate) {
+            void publications.offsetHeight;
+            publications.classList.remove('publications-instant');
+        }
+    }
+    publicationsToggle.hidden = false;
+    publicationsToggle.addEventListener('click', function () {
+        setPublicationsExpanded(publications.inert);
+    });
+    function revealLinkedPublication() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (!target || !publications.contains(target)) return false;
+        setPublicationsExpanded(true, true);
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        return true;
+    }
+    window.addEventListener('hashchange', revealLinkedPublication);
+    if (!revealLinkedPublication()) setPublicationsExpanded(false, true);
+
     document.querySelectorAll('.abstract-toggle').forEach(function (button) {
         const text = document.getElementById(button.getAttribute('aria-controls'));
         const paragraph = button.parentElement;
@@ -782,35 +836,7 @@
 
     </div>
     <footer class="footer-info text-center my-5">
-    <div class="footer-line me-3"></div>
-    <div class="d-flex justify-content-center align-items-center mb-2">
-        <ul class="list-inline mb-0">
-            <li class="list-inline-item">
-                <a href="mailto:henrw@umich.edu" class="link-unstyled" aria-label="Email">
-                    <i class="fa-solid fa-envelope footer-icon"></i>
-                </a>
-            </li>
-            <li class="list-inline-item">
-                <a href="https://linkedin.com/in/MuzheW" class="link-unstyled" aria-label="LinkedIn">
-                    <i class="fa-brands fa-linkedin footer-icon"></i>
-                </a>
-            </li>
-
-            <li class="list-inline-item">
-                <a href="https://github.com/henrw" class="link-unstyled" aria-label="GitHub">
-                    <i class="fa-brands fa-github footer-icon"></i>
-                </a>
-            </li>
-            <li class="list-inline-item">
-                <a href="https://scholar.google.com/citations?user=M2_uuN4AAAAJ&hl=en&oi=ao" class="link-unstyled" style="color: #000000;" aria-label="Google Scholar">
-                    <i class="fa-brands fa-google-scholar footer-icon"></i>
-                </a>
-            </li>
-        </ul>
-    </div>
-    <div>
-        <p class="mb-0 footer-text">No rights reserved.</p>
-    </div>
+    <p class="mb-0 footer-text">Muzhe Wu 2026.</p>
 </footer>
 
     <script src="/js/jquery-3.5.1.min.js"></script>
