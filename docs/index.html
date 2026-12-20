@@ -191,7 +191,13 @@
         </div>
     </div>
 
-    <section id="research" class="publications-list" aria-labelledby="publications-heading">
+    <section id="research" class="publications-list publications-instant" aria-labelledby="publications-heading">
+        <script>
+            const publications = document.getElementById('research');
+            const publicationsToggle = document.getElementById('publications-toggle');
+            publications.inert = true;
+            publicationsToggle.hidden = false;
+        </script>
         <div class="publications-content">
             
             
@@ -200,7 +206,7 @@
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
-                <div class="col-4">
+                <div class="col-4 d-none d-md-block">
                     <div class="me-2" style="position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 3;">
                         <img src="/images/research/GenerativeTutorial/teaser.png" alt="Generative Tutorial: Towards Live Contextualized Visual Instructions for Physical Tasks" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
                         
@@ -214,7 +220,7 @@
                     </div>
                 </div>
             
-                <div class="col-8" style="font-size: 14px;">
+                <div class="col-12 col-md-8" style="font-size: 14px;">
                     <div class="styled-link mb-1"><span class="status">Accepted to CHI 2027</span></div>
                     <h5 style="font-weight: 600;">
                         Generative Tutorial: Towards Live Contextualized Visual Instructions for Physical Tasks
@@ -300,7 +306,7 @@
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
-                <div class="col-4">
+                <div class="col-4 d-none d-md-block">
                     <div class="me-2" style="position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 3;">
                         <img src="/images/research/AILEGO/teaser.png" alt="AI LEGO: Scaffolding Cross-Functional Collaboration in Industrial Responsible AI Practices during Early Design Stages" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: cover;">
                         
@@ -314,7 +320,7 @@
                     </div>
                 </div>
             
-                <div class="col-8" style="font-size: 14px;">
+                <div class="col-12 col-md-8" style="font-size: 14px;">
                     <div class="styled-link mb-1"><span class="status"><a href="https://cscw.acm.org/2026/">CSCW 2026</a></span></div>
                     <h5 style="font-weight: 600;">
                         AI LEGO: Scaffolding Cross-Functional Collaboration in Industrial Responsible AI Practices during Early Design Stages
@@ -413,7 +419,7 @@
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
-                <div class="col-4">
+                <div class="col-4 d-none d-md-block">
                     <div class="me-2" style="position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 3;">
                         <img src="/images/research/Rubikon/teaser.png" alt="Rubikon: Intelligent Tutoring for Rubik&#39;s Cube Learning Through AR-enabled Physical Task Reconfiguration" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: cover;">
                         
@@ -427,7 +433,7 @@
                     </div>
                 </div>
             
-                <div class="col-8" style="font-size: 14px;">
+                <div class="col-12 col-md-8" style="font-size: 14px;">
                     <div class="styled-link mb-1"><span class="status"><a href="https://dis.acm.org/2025/">DIS 2025</a></span> <span class="status">| <a href="https://ai.engin.umich.edu/events/2022-ai-symposium/">Michigan AI Symposium (Best Demo Award)</a></span> </div>
                     <h5 style="font-weight: 600;">
                         Rubikon: Intelligent Tutoring for Rubik&#39;s Cube Learning Through AR-enabled Physical Task Reconfiguration
@@ -522,7 +528,7 @@
                 onmouseenter="videoPlay(this)"
                 onmouseleave="videoStop(this)"
             >
-                <div class="col-4">
+                <div class="col-4 d-none d-md-block">
                     <div class="me-2" style="position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 3;">
                         <img src="/images/research/NewEars/teaser.jpg" alt="New Ears: An Exploratory Study of Audio Interaction Techniques for Performing Search in a Virtual Reality Environment" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: cover;">
                         
@@ -536,7 +542,7 @@
                     </div>
                 </div>
             
-                <div class="col-8" style="font-size: 14px;">
+                <div class="col-12 col-md-8" style="font-size: 14px;">
                     <div class="styled-link mb-1"><span class="status"><a href="https://ieeeismar.org/">ISMAR 2024</a></span></div>
                     <h5 style="font-weight: 600;">
                         New Ears: An Exploratory Study of Audio Interaction Techniques for Performing Search in a Virtual Reality Environment
@@ -623,14 +629,14 @@
             
             <div id="activeai" class="row py-3 pub-item"
             >
-                <div class="col-4">
+                <div class="col-4 d-none d-md-block">
                     <div class="me-2" style="position: relative; width: 100%; overflow: hidden; aspect-ratio: 5 / 3;">
                         <img src="/images/research/ActiveAI/teaser.png" alt="ActiveAI: The Effectiveness of an Interactive Tutoring System in Developing K-12 AI Literacy" class="project-image" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; object-fit: cover;">
                         
                     </div>
                 </div>
             
-                <div class="col-8" style="font-size: 14px;">
+                <div class="col-12 col-md-8" style="font-size: 14px;">
                     <div class="styled-link mb-1"><span class="status"><a href="https://ea-tel.eu/ectel2024">ECTEL 2024</a></span></div>
                     <h5 style="font-weight: 600;">
                         ActiveAI: The Effectiveness of an Interactive Tutoring System in Developing K-12 AI Literacy
@@ -753,10 +759,8 @@
     
 
 </div>
-<script src="/js/portrait-mosaic.js?v=ef7b413e97130e42143aba293139bcc9"></script>
+<script defer src="/js/portrait-mosaic.js?v=ef7b413e97130e42143aba293139bcc9"></script>
 <script>
-    const publicationsToggle = document.getElementById('publications-toggle');
-    const publications = document.getElementById('research');
     const publicationsNote = document.getElementById('publications-note');
     const visibleEqualPapers = new Set();
     function updatePublicationsNote() {
@@ -781,19 +785,18 @@
             publications.classList.remove('publications-instant');
         }
     }
-    publicationsToggle.hidden = false;
     publicationsToggle.addEventListener('click', function () {
         setPublicationsExpanded(publications.inert);
     });
     function revealLinkedPublication() {
         const target = document.getElementById(location.hash.slice(1));
-        if (!target || !publications.contains(target)) return false;
+        if (!target || !publications.contains(target)) return;
         setPublicationsExpanded(true, true);
         target.scrollIntoView({ behavior: 'instant', block: 'start' });
-        return true;
     }
     window.addEventListener('hashchange', revealLinkedPublication);
-    if (!revealLinkedPublication()) setPublicationsExpanded(false, true);
+    publications.classList.remove('publications-instant');
+    revealLinkedPublication();
 
     document.querySelectorAll('.abstract-toggle').forEach(function (button) {
         const text = document.getElementById(button.getAttribute('aria-controls'));
